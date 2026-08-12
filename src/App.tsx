@@ -23,6 +23,8 @@ const PittstonBookkeeping = React.lazy(() => import('./pages/locations/PittstonB
 const Blog = React.lazy(() => import('./pages/Blog'));
 const BlogPost = React.lazy(() => import('./pages/BlogPost'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
+// Internal preview only, not linked from the site. web-dev skill v2.3 registry test.
+const V2 = React.lazy(() => import('./pages/V2'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -68,6 +70,7 @@ export default function App() {
             <Route path="/pittston-bookkeeping" element={<PittstonBookkeeping />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/v2" element={<V2 />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
