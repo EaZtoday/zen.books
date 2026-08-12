@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 /* ───────────────────────────────────────────────
    Zen Books — Fern Green & Coconut Cream (Premium Nature)
    ─────────────────────────────────────────────── */
@@ -39,6 +41,52 @@
   --color-warm-600: #6B5D4F;
   --color-warm-400: #A89A8A;
   --color-warm-300: #C4B8A8;
+
+  /* ───────────────────────────────────────────────
+     shadcn/ui token bridge
+     Registry components ship with class names like bg-primary and border-input.
+     These map those names onto the Zen Books palette above, so a pulled
+     component arrives brand-native instead of default slate.
+
+     Added by hand rather than by `shadcn init`, which rewrites this file and
+     has broken the v3/v4 setup here before.
+
+     DELIBERATELY ABSENT: --color-accent. It is already defined above as cognac
+     #C8772B and is used 12 times across BookingSection, HowItWorksSection,
+     StrategyCardsSection, and SmallBusinessBookkeeping. shadcn treats `accent`
+     as a pale hover tint, so mapping it would silently repaint the booking
+     CTAs. Cognac stays. accent-foreground below is set to pair with it.
+     ─────────────────────────────────────────────── */
+  --color-background: #FFFDF7;
+  --color-foreground: #2C2416;
+
+  --color-card: #FFFDF7;
+  --color-card-foreground: #2C2416;
+
+  --color-popover: #FFFDF7;
+  --color-popover-foreground: #2C2416;
+
+  --color-primary: #4F7942;
+  --color-primary-foreground: #FFFDF7;
+
+  --color-secondary: #FBF5EB;
+  --color-secondary-foreground: #2C2416;
+
+  --color-muted: #F3EADB;
+  --color-muted-foreground: #6B5D4F;
+
+  --color-accent-foreground: #FFFDF7;
+
+  --color-destructive: #B23B2E;
+  --color-destructive-foreground: #FFFDF7;
+
+  --color-border: #E6DCCC;
+  --color-input: #E6DCCC;
+  --color-ring: #4F7942;
+}
+
+:root {
+  --radius: 0.5rem;
 }
 
 html {
@@ -201,5 +249,26 @@ h1, h2, h3, h4, h5, h6 {
     display: block;
     text-align: center;
     padding: 1rem;
+  }
+}
+
+@theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
   }
 }
